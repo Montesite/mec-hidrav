@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mec-Hidrav Soluções</title>
+  <meta name="description" content="Mec-Hidrav Soluções — mecânica hidráulica em Nova Olímpia/MT. Mangueiras, conexões, solda, torno e manutenção de máquinas agrícolas e rodoviárias. Orçamento pelo WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Mec-Hidrav Soluções">
+  <meta name="theme-color" content="#0C3D8A">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://mechidrav.com.br/">
+  <meta property="og:title"       content="Mec-Hidrav Soluções">
+  <meta property="og:description" content="Mecânica hidráulica em Nova Olímpia/MT. Mangueiras, conexões, solda, torno e manutenção de máquinas agrícolas e rodoviárias.">
+  <meta property="og:image"       content="images/og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Mec-Hidrav Soluções">
+  <meta name="twitter:description" content="Mecânica hidráulica em Nova Olímpia/MT. Mangueiras, conexões, solda, torno e manutenção de máquinas agrícolas e rodoviárias.">
+  <meta name="twitter:image"       content="images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon"      href="images/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; color: var(--texto); background: var(--branco); line-height: 1.7; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    svg { display: block; }
+
+    :root {
+      --azul:        #0C3D8A;
+      --azul-claro:  #1958BF;
+      --azul-escuro: #072956;
+      --azul-grad:   linear-gradient(135deg, #0C3D8A 0%, #1958BF 55%, #072956 100%);
+      --amarelo:     #FFC72C;
+      --amarelo-esc: #E0A800;
+      --branco:      #FFFFFF;
+      --cinza-bg:    #F4F6FA;
+      --texto:       #14213D;
+      --texto-leve:  #5B657A;
+      --ff-display:  'Barlow Condensed', sans-serif;
+      --ff-corpo:    'Inter', sans-serif;
+      --header-h:    76px;
+      --radius:      8px;
+    }
+
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    section { padding: 96px 0; }
+    .icon { flex-shrink: 0; }
+
+    /* ── Barra de progresso ── */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--azul-grad); z-index: 2001; transition: width 0.08s linear; }
+
+    /* ─────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────── */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--branco); height: var(--header-h); border-bottom: 1px solid rgba(12,61,138,0.1); transition: box-shadow 0.3s; }
+    #header.scrolled { box-shadow: 0 4px 24px rgba(12,61,138,0.12); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .logo-wrap img { height: 48px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--texto); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--azul); transition: width 0.25s; }
+    .nav-links a:hover { color: var(--azul); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--amarelo) !important; color: var(--azul-escuro) !important; padding: 10px 20px; border-radius: var(--radius); font-weight: 700; font-size: 0.78rem !important; transition: background 0.2s, transform 0.15s !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--amarelo-esc) !important; transform: translateY(-1px); }
+
+    .nav-vitrine { display: inline-flex !important; align-items: center; gap: 6px; border: 1.5px solid var(--azul); color: var(--azul) !important; padding: 7px 14px !important; border-radius: 50px; text-transform: none !important; font-size: 0.78rem !important; }
+    .nav-vitrine::after { display: none !important; }
+    .nav-vitrine:hover { background: var(--azul) !important; color: #fff !important; }
+    .nav-vitrine svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .mobile-nav-vitrine { display: flex !important; align-items: center; justify-content: center; gap: 8px; color: var(--azul) !important; border: 1.5px solid var(--azul); border-radius: var(--radius); margin-top: 4px; }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--azul); border-radius: 2px; transition: 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Nav mobile */
+    #navMenu { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; background: var(--branco); border-top: 2px solid var(--azul); max-height: 0; overflow: hidden; transition: max-height 0.35s ease; z-index: 999; }
+    #navMenu.open { max-height: 480px; }
+    #navMenu ul { list-style: none; padding: 1rem 1.5rem 1.5rem; }
+    #navMenu ul li a { display: flex; align-items: center; gap: 10px; padding: 14px 0; color: var(--texto); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1px solid rgba(12,61,138,0.08); transition: color 0.2s, padding-left 0.2s; }
+    #navMenu ul li:last-child a { border-bottom: none; }
+    #navMenu ul li a:hover { color: var(--azul); padding-left: 8px; }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+      background:
+        linear-gradient(135deg, rgba(7,41,86,0.93) 0%, rgba(12,61,138,0.90) 55%, rgba(7,41,86,0.95) 100%),
+        url('images/hero-industria.jpg') center / cover no-repeat;
+      background-color: var(--azul-escuro);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,199,44,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,199,44,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -5%;
+      width: 50%;
+      height: 140%;
+      background: radial-gradient(ellipse, rgba(255,199,44,0.10) 0%, transparent 65%);
+      pointer-events: none;
+      animation: heroGlowDrift 14s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlowDrift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-4%, 3%) scale(1.08); }
+    }
+
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,199,44,0.16); border: 1px solid rgba(255,199,44,0.4); color: var(--amarelo); font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+
+    .hero-text h1 { font-family: var(--ff-display); font-size: clamp(2.6rem, 5vw, 4.4rem); color: var(--branco); line-height: 1.05; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+    .hero-text h1 span { color: var(--amarelo); }
+
+    .hero-text h2 { font-size: clamp(0.95rem, 1.6vw, 1.08rem); color: rgba(255,255,255,0.68); font-weight: 400; line-height: 1.8; max-width: 500px; margin-bottom: 16px; }
+
+    .hero-slogan { font-style: italic; font-size: 0.98rem; font-weight: 500; color: rgba(255,199,44,0.95); margin-bottom: 40px; position: relative; padding-left: 16px; max-width: 480px; line-height: 1.6; }
+    .hero-slogan::before { content: ''; position: absolute; left: 0; top: 4px; width: 3px; height: calc(100% - 8px); background: var(--amarelo); border-radius: 2px; }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+
+    /* Botões */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--ff-corpo); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; padding: 0.85rem 1.75rem; border-radius: var(--radius); cursor: pointer; border: none; transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s; position: relative; overflow: hidden; }
+    .btn-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0.32; transform: scale(0); animation: btnRipple 0.6s ease-out; pointer-events: none; }
+    @keyframes btnRipple { to { transform: scale(2.6); opacity: 0; } }
+    .btn:active { transform: scale(0.98); }
+    .btn-amarelo, .btn-azul { position: relative; overflow: hidden; }
+    .btn-amarelo::before, .btn-azul::before {
+      content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+      transform: skewX(-20deg); transition: left 0.55s ease;
+    }
+    .btn-amarelo:hover::before, .btn-azul:hover::before { left: 120%; }
+    .btn-amarelo { background: var(--amarelo); color: var(--azul-escuro); }
+    .btn-amarelo:hover { background: var(--amarelo-esc); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,199,44,0.35); }
+    .btn-outline-branco { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.5); }
+    .btn-outline-branco:hover { background: var(--amarelo); border-color: var(--amarelo); color: var(--azul-escuro); transform: translateY(-2px); }
+    .btn-azul { background: var(--azul); color: #fff; }
+    .btn-azul:hover { background: var(--azul-claro); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(12,61,138,0.3); }
+    .btn-outline-azul { background: rgba(12,61,138,0.08); color: var(--azul); border: 2px solid rgba(12,61,138,0.5); }
+    .btn-outline-azul:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+
+    /* Hero stats */
+    .hero-stats { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 28px; flex-wrap: wrap; row-gap: 14px; }
+    .hero-stat { flex: 1; min-width: 140px; padding-right: 24px; border-right: 1px solid rgba(255,255,255,0.14); }
+    .hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 24px; }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat strong { display: block; font-family: var(--ff-display); font-size: 2rem; letter-spacing: 1px; color: var(--amarelo); line-height: 1; margin-bottom: 4px; }
+    .hero-stat span { font-size: 0.7rem; color: rgba(255,255,255,0.55); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* Hero visual */
+    .hero-visual { display: none; justify-content: center; align-items: center; }
+    .hero-logo-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,199,44,0.25); border-radius: 16px; padding: 48px 40px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; }
+    .hero-logo-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .hero-logo-box img { width: 100%; max-width: 280px; margin: 0 auto; }
+    @media (min-width: 1240px) { .hero-visual { display: flex; } }
+
+    /* ─────────────────────────────────────────
+       MARQUEE
+    ───────────────────────────────────────── */
+    .marquee-strip {
+      background-color: var(--azul);
+      background-image: linear-gradient(rgba(12,61,138,0.88), rgba(12,61,138,0.88)), url('images/hidraulica-valvulas.jpg');
+      background-size: cover; background-position: center; background-blend-mode: multiply;
+      padding: 12px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-track { display: inline-flex; animation: marquee 30s linear infinite; }
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item { display: inline-flex; align-items: center; color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; padding: 0 36px; }
+    .marquee-sep { margin-left: 36px; color: rgba(255,199,44,0.55); font-size: 0.5rem; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ─────────────────────────────────────────
+       SECTION HELPERS
+    ───────────────────────────────────────── */
+    .section-tag { display: block; width: fit-content; margin: 0 auto 12px; color: var(--azul); font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; position: relative; padding: 0 20px; }
+    .section-tag::before, .section-tag::after { content: ''; position: absolute; top: 50%; width: 12px; height: 1px; background: var(--azul); }
+    .section-tag::before { right: 100%; transform: translateX(14px); }
+    .section-tag::after  { left:  100%; transform: translateX(-14px); }
+    .section-tag.tag-left { margin: 0 0 12px; padding: 0 20px 0 0; }
+    .section-tag.tag-left::before { display: none; }
+    .section-title { font-family: var(--ff-display); font-size: clamp(1.8rem, 3.5vw, 2.7rem); letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; text-align: center; text-transform: uppercase; color: var(--texto); }
+    .section-title.left { text-align: left; }
+    .section-desc { font-size: 1rem; color: var(--texto-leve); max-width: 620px; margin: 0 auto 56px; text-align: center; line-height: 1.75; }
+    .azul-line { width: 48px; height: 3px; background: var(--azul-grad); border-radius: 2px; margin-bottom: 24px; }
+    .azul-line.center { margin: 0 auto 24px; }
+
+    /* ─────────────────────────────────────────
+       SOBRE
+    ───────────────────────────────────────── */
+    #sobre {
+      position: relative; overflow: hidden;
+      background-color: var(--cinza-bg);
+      background-image: url('images/hidraulica-piston-mangueiras.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+    }
+    #sobre::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(244,246,250,0.87);
+      z-index: 0;
+    }
+    #sobre > .container { position: relative; z-index: 1; }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .sobre-text .section-tag { margin: 0 0 12px; padding: 0 20px 0 0; }
+    .sobre-text .section-tag::before { display: none; }
+    .sobre-text .section-title { text-align: left; }
+    .sobre-text p { color: var(--texto-leve); line-height: 1.85; margin-bottom: 20px; font-size: 0.97rem; }
+    .sobre-text p strong { color: var(--texto); font-weight: 600; }
+    .sobre-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .sobre-stat-box { background: var(--branco); border: 1px solid rgba(12,61,138,0.08); border-radius: 10px; padding: 22px 18px; text-align: center; position: relative; overflow: hidden; }
+    .sobre-stat-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .sobre-stat-box strong { display: block; font-family: var(--ff-display); font-size: 2.1rem; letter-spacing: 1px; color: var(--azul); line-height: 1; margin-bottom: 6px; }
+    .sobre-stat-box span { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-leve); }
+    .sobre-visual { position: relative; border-radius: 16px; overflow: hidden; min-height: 420px; box-shadow: 0 20px 50px rgba(12,61,138,0.18); }
+    .sobre-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .sobre-visual::before { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(7,41,86,0.08) 0%, rgba(7,41,86,0.55) 100%); z-index:1; }
+    .sobre-visual-card { position: relative; z-index: 2; margin-top: auto; padding: 28px; }
+    .sobre-visual { display: flex; flex-direction: column; justify-content: flex-end; }
+    .sobre-visual-card .sobre-card-inner { background: rgba(255,255,255,0.96); border-radius: 12px; padding: 22px 24px; }
+    .sobre-list { display: flex; flex-direction: column; gap: 12px; }
+    .sobre-item { display: flex; align-items: flex-start; gap: 12px; }
+    .sobre-item .icon { color: var(--azul); margin-top: 2px; }
+    .sobre-item span { font-size: 0.85rem; color: var(--texto-leve); font-weight: 500; }
+    .sobre-item strong { color: var(--texto); font-weight: 700; }
+
+    /* ─────────────────────────────────────────
+       PRODUTOS
+    ───────────────────────────────────────── */
+    #produtos { background: var(--branco); }
+    .produtos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .produto-card { background: var(--cinza-bg); border: 1px solid rgba(12,61,138,0.07); border-radius: 12px; padding: 30px 24px; position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+    .produto-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(12,61,138,0.12); border-color: rgba(12,61,138,0.2); }
+    .produto-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .produto-icon { width: 52px; height: 52px; background: rgba(12,61,138,0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--azul); transition: transform 0.35s ease, background 0.35s ease; }
+    .produto-card:hover .produto-icon { transform: scale(1.12) rotate(-6deg); background: rgba(12,61,138,0.14); }
+    .produto-card h3 { font-family: var(--ff-display); font-size: 1.2rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 8px; text-transform: uppercase; }
+    .produto-card p { font-size: 0.85rem; color: var(--texto-leve); line-height: 1.7; }
+    .produtos-cta { text-align: center; margin-top: 48px; }
+
+    /* ─────────────────────────────────────────
+       VITRINE ONLINE (CTA)
+    ───────────────────────────────────────── */
+    .vitrine-promo {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #051D42 0%, #0A2F70 55%, #072956 100%);
+    }
+    .vitrine-promo::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(255,199,44,0.14) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+    .vitrine-promo::after {
+      content: ''; position: absolute; top: -160px; right: -140px;
+      width: 460px; height: 460px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,199,44,0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .vitrine-promo .container { position: relative; z-index: 1; }
+    .vitrine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .vitrine-promo .section-tag { color: var(--amarelo); margin: 0 0 12px; padding: 0 20px 0 0; }
+    .vitrine-promo .section-tag::before { display: none; }
+    .vitrine-promo .section-tag::after { background: var(--amarelo); }
+    .vitrine-txt .section-title { text-align: left; color: var(--branco); }
+    .vitrine-txt .section-title span { color: var(--amarelo); }
+    .vitrine-txt p.vitrine-subtitle { color: rgba(255,255,255,0.75); max-width: 520px; margin-bottom: 26px; line-height: 1.8; }
+    .vitrine-feats { list-style: none; display: flex; flex-direction: column; gap: 13px; margin-bottom: 32px; }
+    .vitrine-feats li { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.88); font-size: 0.92rem; }
+    .vitrine-feats li svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--amarelo); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .vitrine-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .vitrine-mock { position: relative; }
+    .vitrine-browser {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,199,44,0.18);
+    }
+    .vitrine-browser-bar {
+      height: 40px; background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      display: flex; align-items: center; gap: 6px; padding: 0 14px;
+    }
+    .vitrine-browser-bar span.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .vitrine-browser-url {
+      flex: 1; margin-left: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 6px; padding: 5px 12px;
+      font-size: 0.68rem; color: rgba(255,255,255,0.45);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .vitrine-browser-content {
+      position: relative; height: 300px;
+      background: linear-gradient(135deg, #072956, #0C3D8A);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .vitrine-browser-content .vb-icon {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px;
+      background: rgba(255,199,44,0.14); border: 2px solid rgba(255,199,44,0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vitrine-browser-content .vb-icon svg { width: 30px; height: 30px; stroke: var(--amarelo); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .vitrine-browser-content strong { display: block; font-family: var(--ff-display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.5px; color: var(--branco); margin-bottom: 3px; text-transform: uppercase; }
+    .vitrine-browser-content span.sub { display: block; font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-bottom: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .vitrine-browser-content .vb-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amarelo); color: var(--azul-escuro);
+      font-weight: 700; font-size: 0.84rem;
+      padding: 10px 22px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 4px 18px rgba(255,199,44,0.35);
+      transition: background 0.25s, transform 0.25s;
+    }
+    .vitrine-browser-content .vb-cta:hover { background: var(--amarelo-esc); transform: translateY(-2px); }
+    .vitrine-mock-overlay { position: absolute; inset: 0; z-index: 2; }
+    .vitrine-mock-overlay a { display: block; width: 100%; height: 100%; }
+
+    .vitrine-float {
+      position: absolute; bottom: -16px; left: -16px;
+      background: var(--azul-escuro); border: 1px solid rgba(255,199,44,0.35);
+      border-radius: 14px; padding: 12px 18px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; font-weight: 700; color: var(--branco);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.35);
+    }
+    .vitrine-float svg { width: 16px; height: 16px; stroke: var(--amarelo); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 960px) {
+      .vitrine-grid { grid-template-columns: 1fr; gap: 44px; }
+      .vitrine-float { display: none; }
+      .vitrine-promo .section-tag { margin: 0 auto 12px; padding: 0 20px; text-align: center; }
+      .vitrine-promo .section-tag::before { display: block; }
+      .vitrine-txt .section-title { text-align: center; }
+      .vitrine-txt p.vitrine-subtitle { margin-left: auto; margin-right: auto; text-align: center; }
+      .vitrine-feats { align-items: center; }
+      .vitrine-btns { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .vitrine-btns { flex-direction: column; align-items: stretch; }
+      .vitrine-btns .btn { width: 100%; justify-content: center; }
+    }
+
+    /* ─────────────────────────────────────────
+       DIVISOR COM IMAGEM
+    ───────────────────────────────────────── */
+    .divisor-img {
+      position: relative;
+      min-height: 220px;
+      padding: 32px 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+      margin: -28px 0;
+      z-index: 1;
+    }
+    .divisor-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(7,41,86,0.86) 0%, rgba(12,61,138,0.78) 100%);
+    }
+    .divisor-conteudo { position: relative; z-index: 1; text-align: center; padding: 0 24px; max-width: 640px; }
+    .divisor-conteudo p { color: #fff; font-family: var(--ff-display); font-size: clamp(1.2rem, 2.4vw, 1.7rem); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.3; }
+    .divisor-conteudo .btn { margin-top: 18px; }
+
+    @media (max-width: 768px) {
+      .divisor-img { min-height: 190px; padding: 26px 0; clip-path: polygon(0 16px, 100% 0, 100% calc(100% - 16px), 0 100%); margin: -16px 0; }
+    }
+    @media (max-width: 480px) {
+      .divisor-img { min-height: 170px; padding: 22px 0; }
+    }
+
+    /* ─────────────────────────────────────────
+       SERVIÇOS (com imagem)
+    ───────────────────────────────────────── */
+    #servicos { background: var(--cinza-bg); }
+    .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .servico-card { background: var(--branco); border-radius: 14px; overflow: hidden; border: 1px solid rgba(12,61,138,0.07); transition: transform 0.25s, box-shadow 0.25s; }
+    .servico-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(12,61,138,0.14); }
+    .servico-img { position: relative; height: 190px; overflow: hidden; }
+    .servico-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .servico-card:hover .servico-img img { transform: scale(1.06); }
+    .servico-img::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(7,41,86,0) 40%, rgba(7,41,86,0.55) 100%); }
+    .servico-badge { position: absolute; bottom: 12px; left: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,199,44,0.95); color: var(--azul-escuro); font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; }
+    .servico-body { padding: 24px 22px 26px; }
+    .servico-body h3 { font-family: var(--ff-display); font-size: 1.25rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 8px; text-transform: uppercase; }
+    .servico-body p { font-size: 0.87rem; color: var(--texto-leve); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       PLANO / MANUTENÇÃO PREVENTIVA
+    ───────────────────────────────────────── */
+    #plano { background: var(--azul-escuro); position: relative; overflow: hidden; }
+    #plano::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(7,41,86,0.92) 0%, rgba(12,61,138,0.86) 100%),
+        url('images/manutencao-motor.jpg') center / cover no-repeat;
+      opacity: 1;
+    }
+    .plano-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .plano-text .section-tag { color: var(--amarelo); margin: 0 0 12px; padding: 0 20px 0 0; }
+    .plano-text .section-tag::before { display: none; }
+    .plano-text .section-tag::after { background: var(--amarelo); }
+    .plano-text .section-title { text-align: left; color: var(--branco); }
+    .plano-text p { color: rgba(255,255,255,0.72); line-height: 1.85; margin-bottom: 16px; font-size: 0.97rem; max-width: 520px; }
+    .plano-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,199,44,0.28); border-radius: 16px; padding: 36px 32px; position: relative; overflow: hidden; }
+    .plano-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--amarelo), var(--azul-claro)); }
+    .plano-card h3 { font-family: var(--ff-display); font-size: 1.5rem; letter-spacing: 0.5px; color: var(--branco); margin-bottom: 18px; text-transform: uppercase; }
+    .plano-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+    .plano-item { display: flex; align-items: flex-start; gap: 12px; }
+    .plano-item .icon { color: var(--amarelo); margin-top: 2px; }
+    .plano-item span { font-size: 0.9rem; color: rgba(255,255,255,0.82); font-weight: 500; }
+
+    /* ─────────────────────────────────────────
+       DIFERENCIAIS
+    ───────────────────────────────────────── */
+    #diferenciais {
+      position: relative; overflow: hidden;
+      background-color: var(--branco);
+      background-image: url('images/hidraulica-cilindro-amarelo.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+    }
+    #diferenciais::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.9);
+      z-index: 0;
+    }
+    #diferenciais > .container { position: relative; z-index: 1; }
+    .dif-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .dif-card { background: var(--cinza-bg); border: 1px solid rgba(12,61,138,0.08); border-radius: 12px; padding: 34px 24px; text-align: center; position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.25s, background 0.25s; }
+    .dif-card:hover { border-color: rgba(12,61,138,0.25); transform: translateY(-4px); background: var(--branco); box-shadow: 0 16px 40px rgba(12,61,138,0.1); }
+    .dif-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--azul-grad); }
+    .dif-icon { display: flex; align-items: center; justify-content: center; color: var(--azul); margin: 0 auto 16px; transition: transform 0.35s ease; }
+    .dif-card:hover .dif-icon { transform: scale(1.15) rotate(6deg); }
+    .dif-card h3 { font-family: var(--ff-display); font-size: 1.1rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 10px; text-transform: uppercase; }
+    .dif-card p { font-size: 0.85rem; color: var(--texto-leve); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       CONTATO
+    ───────────────────────────────────────── */
+    #contato {
+      position: relative; overflow: hidden;
+      background-color: var(--cinza-bg);
+      background-image: url('images/servico-hidraulica.jpg');
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+    }
+    #contato::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(244,246,250,0.88);
+      z-index: 0;
+    }
+    #contato > .container { position: relative; z-index: 1; }
+    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contato-info { display: flex; flex-direction: column; gap: 22px; }
+    .contato-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contato-ico { width: 48px; height: 48px; background: rgba(12,61,138,0.08); border: 1px solid rgba(12,61,138,0.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--azul); transition: transform 0.3s ease, background 0.3s ease; }
+    .contato-item:hover .contato-ico { transform: scale(1.1) rotate(-4deg); background: rgba(12,61,138,0.16); }
+    .contato-item-txt label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--azul); margin-bottom: 4px; }
+    .contato-item-txt span, .contato-item-txt a { color: var(--texto-leve); font-size: 0.92rem; line-height: 1.6; }
+    .contato-item-txt a:hover { color: var(--azul); }
+    .contato-btn-wrap { margin-top: 8px; }
+    .contato-box { background: var(--branco); border: 1px solid rgba(12,61,138,0.08); border-radius: 16px; padding: 40px 36px; position: relative; overflow: hidden; }
+    .contato-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--azul-grad); }
+    .contato-box h3 { font-family: var(--ff-display); font-size: 1.55rem; letter-spacing: 0.5px; color: var(--texto); margin-bottom: 12px; text-transform: uppercase; }
+    .contato-box p { font-size: 0.9rem; color: var(--texto-leve); line-height: 1.75; margin-bottom: 28px; }
+    .contato-box-footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(12,61,138,0.08); font-size: 0.82rem; color: var(--texto-leve); display: flex; align-items: center; gap: 8px; }
+    .contato-box-footer .icon { color: var(--azul); }
+    .mapa-wrap { margin-top: 28px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(12,61,138,0.1); box-shadow: 0 12px 32px rgba(12,61,138,0.08); }
+    .mapa-wrap iframe { width: 100%; height: 300px; border: 0; display: block; }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    #footer { background: var(--azul-escuro); border-top: 1px solid rgba(255,199,44,0.15); padding: 56px 0 0; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+    .footer-brand img { height: 54px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 300px; }
+    .footer-brand p strong { color: var(--amarelo); }
+    .footer-col h4 { font-family: var(--ff-display); font-size: 1rem; letter-spacing: 1.5px; color: var(--amarelo); margin-bottom: 20px; text-transform: uppercase; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a, .footer-col ul li span { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.55); font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--amarelo); }
+    .footer-col ul li .icon { color: var(--amarelo); flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,199,44,0.12); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom span { color: var(--amarelo); }
+
+    /* ─────────────────────────────────────────
+       WHATSAPP FLOAT
+    ───────────────────────────────────────── */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; z-index: 900; box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+    .whatsapp-float:hover { background: #1DAA56; }
+
+    /* ─────────────────────────────────────────
+       SCROLL TOP
+    ───────────────────────────────────────── */
+    .scroll-top { position: fixed; bottom: 28px; left: 28px; width: 44px; height: 44px; background: rgba(12,61,138,0.1); border: 1px solid rgba(12,61,138,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--azul); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, background 0.2s; z-index: 899; }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { background: rgba(12,61,138,0.18); }
+
+    /* ─────────────────────────────────────────
+       ANIMAÇÕES FADE
+    ───────────────────────────────────────── */
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-left { opacity: 0; transform: translateX(-32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-right { opacity: 0; transform: translateX(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Scrollspy ── */
+    .nav-links a.nav-active { color: var(--azul); }
+    .nav-links a.nav-active::after { width: 100%; }
+
+    /* ── Banner LGPD ── */
+    #lgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500; background: var(--azul-escuro); border-top: 2px solid rgba(255,199,44,0.35); padding: 20px 0; transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); box-shadow: 0 -8px 32px rgba(0,0,0,0.35); }
+    #lgpd-banner.show { transform: translateY(0); }
+    .lgpd-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .lgpd-icon { color: var(--amarelo); flex-shrink: 0; }
+    .lgpd-text { flex: 1; min-width: 220px; }
+    .lgpd-text p { font-size: 0.82rem; color: rgba(255,255,255,0.72); line-height: 1.6; margin: 0; }
+    .lgpd-text a { color: var(--amarelo); text-decoration: underline; font-weight: 600; }
+    .lgpd-btns { display: flex; gap: 10px; flex-shrink: 0; }
+    .lgpd-aceitar { background: var(--amarelo); color: var(--azul-escuro); border: none; padding: 10px 22px; border-radius: var(--radius); font-family: var(--ff-corpo); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .lgpd-aceitar:hover { background: var(--amarelo-esc); }
+    .lgpd-recusar { background: transparent; color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.25); padding: 10px 18px; border-radius: var(--radius); font-family: var(--ff-corpo); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    .lgpd-recusar:hover { border-color: rgba(255,255,255,0.45); color: rgba(255,255,255,0.8); }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVIDADE
+    ══════════════════════════════════════════ */
+    @media (max-width: 1240px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #navMenu   { display: block; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-text h2, .hero-slogan { max-width: 100%; text-align: center; margin-left: auto; margin-right: auto; }
+      .hero-slogan::before { display: none; }
+      .hero-btns { justify-content: center; }
+      .hero-badge { margin: 0 auto 24px; }
+      .hero-stats { justify-content: center; max-width: 460px; margin: 0 auto; }
+    }
+
+    @media (max-width: 1024px) {
+      .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+      .sobre-text .section-tag { margin: 0 auto 12px; padding: 0 20px; }
+      .sobre-text .section-tag::before { display: block; }
+      .sobre-text .section-title { text-align: center; }
+      .sobre-text p { text-align: center; }
+      .sobre-stats { max-width: 420px; margin: 32px auto 0; }
+      .sobre-visual { min-height: 340px; max-width: 560px; margin: 0 auto; }
+      .azul-line { margin: 0 auto 24px; }
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .servicos-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .dif-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .contato-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .plano-inner { grid-template-columns: 1fr; gap: 40px; }
+      .plano-text .section-title, .plano-text p { text-align: center; margin-left: auto; margin-right: auto; }
+      .plano-text .section-tag { margin: 0 auto 12px; padding: 0 20px; }
+      .plano-text .section-tag::before { display: block; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .dif-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+    }
+
+    @media (max-width: 599px) {
+      section { padding: 56px 0; }
+      .container { padding: 0 1.25rem; }
+      .hero-text h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .hero-btns .btn { width: 100%; justify-content: center; min-height: 48px; }
+      .hero-stats { flex-direction: column; align-items: stretch; row-gap: 14px; }
+      .hero-stat { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 0 14px 0 !important; text-align: center; min-width: 0; }
+      .hero-stat:last-child { border-bottom: none; padding-bottom: 0 !important; }
+      .produtos-grid { grid-template-columns: 1fr 1fr; }
+      .sobre-stats { grid-template-columns: repeat(2, 1fr); }
+      .dif-grid { grid-template-columns: 1fr; }
+      .lgpd-btns { width: 100%; }
+      .lgpd-aceitar, .lgpd-recusar { flex: 1; min-height: 44px; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 48px 0; }
+      .container { padding: 0 1rem; }
+      .logo-wrap img { height: 40px; }
+      .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+      .scroll-top { bottom: 20px; left: 20px; }
+      #navMenu ul li a { min-height: 48px; }
+      .produtos-grid { grid-template-columns: 1fr; }
+      .divisor-conteudo .btn { width: 100%; }
+    }
+
+    @supports (padding-top: env(safe-area-inset-top)) {
+      #header { padding-top: env(safe-area-inset-top); height: calc(var(--header-h) + env(safe-area-inset-top)); }
+      .header-inner { height: var(--header-h); }
+      #navMenu { top: calc(var(--header-h) + env(safe-area-inset-top)); }
+      #hero    { padding-top: calc(var(--header-h) + env(safe-area-inset-top)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .fade-left, .fade-right { opacity: 1; transform: none; transition: none; }
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══════ HEADER ══════ -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="logo-wrap" aria-label="Mec-Hidrav Soluções — página inicial">
+        <img src="images/logo.png" alt="Mec-Hidrav Soluções">
+      </a>
+      <nav role="navigation" aria-label="Menu principal">
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#plano">Plano</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li>
+            <a href="vitrine.html" class="nav-vitrine" aria-label="Acessar vitrine online de produtos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V13h6v8"/></svg>
+              Vitrine
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="nav-cta">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV MOBILE -->
+  <nav id="navMenu" aria-label="Menu mobile" aria-hidden="true">
+    <ul>
+      <li><a href="#sobre"     class="nav-mob-link">Sobre nós</a></li>
+      <li><a href="#produtos"  class="nav-mob-link">Produtos</a></li>
+      <li><a href="#servicos"  class="nav-mob-link">Serviços</a></li>
+      <li><a href="#plano"     class="nav-mob-link">Plano</a></li>
+      <li><a href="#contato"   class="nav-mob-link">Contato</a></li>
+      <li>
+        <a href="vitrine.html" class="nav-mob-link mobile-nav-vitrine">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V13h6v8"/></svg>
+          Vitrine online
+        </a>
+      </li>
+      <li>
+        <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="nav-mob-link" style="color:var(--azul)">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+          Falar pelo WhatsApp
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="hero" aria-label="Apresentação">
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Mecânica hidráulica em Nova Olímpia/MT
+        </div>
+        <h1>Mec-Hidrav<br><span>Soluções</span></h1>
+        <h2>Hidráulica em geral, solda, torno e manutenção de máquinas agrícolas e rodoviárias. Peças, conexões e atendimento técnico rápido para sua operação não parar.</h2>
+        <p class="hero-slogan">"MHV Hidráulica Vieira" — tradição e compromisso em cada serviço.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-amarelo">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+            Solicitar orçamento
+          </a>
+          <a href="#servicos" class="btn btn-outline-branco">
+            Ver serviços
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="vitrine.html" class="btn btn-outline-branco">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V13h6v8"/></svg>
+            Ver vitrine online
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong class="counter" data-target="7" data-suffix="h">0h</strong>
+            <span>Abertura às 7h</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="counter" data-target="100" data-suffix="%">0%</strong>
+            <span>Foco em prazo e custo</span>
+          </div>
+          <div class="hero-stat">
+            <strong>MT</strong>
+            <span>Atendimento em Nova Olímpia e região</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-logo-box fade-right">
+          <img src="images/logo-white.png" alt="Mec-Hidrav Soluções">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Mangueiras hidráulicas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Conexões e adaptadores <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Terminais e vedações <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Anéis O-ring <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Solda e torno <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Manutenção agrícola <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Manutenção rodoviária <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Lubrificantes <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Mangueiras hidráulicas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Conexões e adaptadores <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Terminais e vedações <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Anéis O-ring <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Solda e torno <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Manutenção agrícola <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Manutenção rodoviária <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Lubrificantes <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ══════ SOBRE ══════ -->
+  <section id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <div class="sobre-grid">
+
+        <div class="sobre-text fade-left">
+          <span class="section-tag tag-left">Quem somos</span>
+          <h2 class="section-title left" id="sobre-titulo">Nossa história</h2>
+          <div class="azul-line"></div>
+          <p>A <strong>Mec-Hidrav Soluções</strong> nasceu do desejo pessoal de empreender no ramo da manutenção, unindo experiência prática em hidráulica e mecânica para atender quem não pode parar: produtores rurais, transportadores e empresas que dependem de máquinas em pleno funcionamento.</p>
+          <p>Atuamos em <strong>manutenção de máquinas, mecanização agrícola e rodoviária</strong>, oferecendo desde mangueiras, conexões e vedações até serviços de hidráulica em geral, solda e torno — sempre com foco em <strong>prazo, custo e satisfação do cliente</strong>.</p>
+          <p>Nosso compromisso é ser referência regional em qualidade, custo e prazo, consolidando a Mec-Hidrav como parceira de confiança em Nova Olímpia/MT e região.</p>
+          <div class="sobre-stats">
+            <div class="sobre-stat-box">
+              <strong>7h–17h</strong>
+              <span>Horário de atendimento</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong>100%</strong>
+              <span>Foco no cliente</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+              </strong>
+              <span>Qualidade</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </strong>
+              <span>Foco em prazo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-visual fade-right">
+          <img src="images/sobre-oficina.jpg" alt="Oficina de mecânica hidráulica em funcionamento">
+          <div class="sobre-visual-card">
+            <div class="sobre-card-inner">
+              <div class="sobre-list">
+                <div class="sobre-item">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Missão:</strong> ser eficiente em vendas e serviços, com foco em prazo, custo e satisfação do cliente</span>
+                </div>
+                <div class="sobre-item">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Visão:</strong> ser referência regional em qualidade, custo e prazo na prestação de serviços hidráulicos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PRODUTOS ══════ -->
+  <section id="produtos" aria-labelledby="produtos-titulo">
+    <div class="container">
+      <span class="section-tag">Linha completa</span>
+      <h2 class="section-title" id="produtos-titulo">Produtos</h2>
+      <p class="section-desc">Tudo o que você precisa para manter sua máquina funcionando, em um só fornecedor.</p>
+
+      <div class="produtos-grid">
+        <div class="produto-card fade-up">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          </div>
+          <h3>Mangueiras hidráulicas</h3>
+          <p>Diversas bitolas e pressões para aplicações agrícolas, rodoviárias e industriais.</p>
+        </div>
+        <div class="produto-card fade-up" style="transition-delay:.06s">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>Adaptadores e conexões</h3>
+          <p>Ampla linha de adaptadores, conexões e terminais hidráulicos e pneumáticos.</p>
+        </div>
+        <div class="produto-card fade-up" style="transition-delay:.12s">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Vedações e anéis O-ring</h3>
+          <p>Vedações de precisão e anéis O-ring para todo tipo de sistema hidráulico.</p>
+        </div>
+        <div class="produto-card fade-up" style="transition-delay:.18s">
+          <div class="produto-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 4 4 4-8"/></svg>
+          </div>
+          <h3>Lubrificantes</h3>
+          <p>Óleos e lubrificantes para máquinas pesadas e leves, indicados por aplicação.</p>
+        </div>
+      </div>
+
+      <div class="produtos-cta">
+        <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-azul">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+          Consultar disponibilidade
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ VITRINE ONLINE ══════ -->
+  <section class="vitrine-promo" id="vitrine" aria-labelledby="vitrine-titulo">
+    <div class="container">
+      <div class="vitrine-grid">
+
+        <div class="vitrine-txt fade-left">
+          <span class="section-tag">Vitrine online</span>
+          <h2 class="section-title" id="vitrine-titulo">Explore nosso catálogo na <span>vitrine digital</span></h2>
+          <p class="vitrine-subtitle">Navegue por toda a nossa linha de mangueiras, conexões, vedações e lubrificantes, com fotos e detalhes de cada produto — de qualquer dispositivo, a qualquer hora.</p>
+          <ul class="vitrine-feats">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Catálogo completo sempre atualizado</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Consulta rápida para produtores e transportadores</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Acesso de qualquer dispositivo, sem cadastro</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Orçamento rápido direto pelo WhatsApp</li>
+          </ul>
+          <div class="vitrine-btns">
+            <a href="vitrine.html" class="btn btn-amarelo" aria-label="Acessar vitrine de produtos Mec-Hidrav">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V13h6v8"/></svg>
+              Acessar vitrine
+            </a>
+            <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-outline-branco">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="vitrine-mock fade-right">
+          <div class="vitrine-browser">
+            <div class="vitrine-browser-bar">
+              <span class="dot" style="background:#FF5F57;"></span>
+              <span class="dot" style="background:#FEBC2E;"></span>
+              <span class="dot" style="background:#28C840;"></span>
+              <div class="vitrine-browser-url">mechidrav.egestor.com.br/vitrine/</div>
+            </div>
+            <div class="vitrine-browser-content">
+              <div>
+                <div class="vb-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V13h6v8"/></svg>
+                </div>
+                <strong>Mec-Hidrav</strong>
+                <span class="sub">Vitrine de produtos</span>
+                <a href="vitrine.html" class="vb-cta" aria-label="Abrir vitrine">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V13h6v8"/></svg>
+                  Abrir vitrine
+                </a>
+              </div>
+            </div>
+            <div class="vitrine-mock-overlay"><a href="vitrine.html" aria-label="Acessar vitrine online"></a></div>
+          </div>
+          <div class="vitrine-float" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9m3-3-3 3 3 3M4 17h9m-3 3 3-3-3-3"/></svg>
+            <span>Catálogo completo</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ DIVISOR ══════ -->
+  <div class="divisor-img" style="background-image:url('images/hidraulica-piston-mangueiras.jpg')" role="presentation">
+    <div class="divisor-conteudo">
+      <p>Peças, hidráulica, solda e torno — tudo em um só lugar</p>
+    </div>
+  </div>
+
+  <!-- ══════ SERVIÇOS ══════ -->
+  <section id="servicos" aria-labelledby="servicos-titulo">
+    <div class="container">
+      <span class="section-tag">O que fazemos</span>
+      <h2 class="section-title" id="servicos-titulo">Serviços</h2>
+      <p class="section-desc">Hidráulica em geral, solda, torno e manutenção completa de máquinas agrícolas e rodoviárias.</p>
+
+      <div class="servicos-grid">
+        <div class="servico-card fade-up">
+          <div class="servico-img">
+            <img src="images/servico-hidraulica.jpg" alt="Sistema hidráulico de máquina pesada em manutenção" loading="lazy">
+            <span class="servico-badge">Hidráulica</span>
+          </div>
+          <div class="servico-body">
+            <h3>Hidráulica em geral</h3>
+            <p>Diagnóstico, montagem e reparo de sistemas hidráulicos, com mangueiras e conexões feitas na medida.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up" style="transition-delay:.08s">
+          <div class="servico-img">
+            <img src="images/servico-solda.jpg" alt="Serviço de solda industrial com faíscas" loading="lazy">
+            <span class="servico-badge">Solda</span>
+          </div>
+          <div class="servico-body">
+            <h3>Solda</h3>
+            <p>Reforço, recuperação e fabricação de peças e estruturas metálicas para máquinas agrícolas e rodoviárias.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up" style="transition-delay:.16s">
+          <div class="servico-img">
+            <img src="images/servico-torno.jpg" alt="Torno mecânico usinando peça de precisão" loading="lazy">
+            <span class="servico-badge">Torno</span>
+          </div>
+          <div class="servico-body">
+            <h3>Torno</h3>
+            <p>Usinagem e confecção de peças sob medida, com precisão para reposição de itens difíceis de encontrar.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up">
+          <div class="servico-img">
+            <img src="images/mecanizacao-agricola.jpg" alt="Trator em campo agrícola" loading="lazy">
+            <span class="servico-badge">Mecanização agrícola</span>
+          </div>
+          <div class="servico-body">
+            <h3>Manutenção de máquinas agrícolas</h3>
+            <p>Reforma e manutenção preventiva e corretiva de tratores e implementos agrícolas.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up" style="transition-delay:.08s">
+          <div class="servico-img">
+            <img src="images/manutencao-motor.jpg" alt="Manutenção de motor de máquina rodoviária" loading="lazy">
+            <span class="servico-badge">Rodoviário</span>
+          </div>
+          <div class="servico-body">
+            <h3>Manutenção rodoviária</h3>
+            <p>Reforma e manutenção de máquinas e equipamentos utilizados em obras e transporte rodoviário.</p>
+          </div>
+        </div>
+        <div class="servico-card fade-up" style="transition-delay:.16s">
+          <div class="servico-img">
+            <img src="images/sobre-oficina.jpg" alt="Oficina completa de manutenção mecânica" loading="lazy">
+            <span class="servico-badge">Oficina completa</span>
+          </div>
+          <div class="servico-body">
+            <h3>Reforma de máquinas</h3>
+            <p>Serviço completo de reforma, unindo hidráulica, solda e torno em um só atendimento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PLANO ══════ -->
+  <section id="plano" aria-labelledby="plano-titulo">
+    <div class="container plano-inner">
+
+      <div class="plano-text fade-left">
+        <span class="section-tag">Plano de manutenção</span>
+        <h2 class="section-title" id="plano-titulo">Plano supre</h2>
+        <div class="azul-line"></div>
+        <p>Mantenha sua máquina em dia sem complicação: o <strong>Plano Supre</strong> reúne a troca de óleo de veículos e máquinas pesadas e leves em um atendimento único, com produto certo para cada aplicação.</p>
+        <p>Ideal para produtores rurais, transportadores e empresas que precisam de manutenção preventiva recorrente, evitando paradas inesperadas na operação.</p>
+      </div>
+
+      <div class="plano-card fade-right">
+        <h3>Troca de óleo — pesado e leve</h3>
+        <div class="plano-list">
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Troca de óleo para máquinas e veículos pesados</span>
+          </div>
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Troca de óleo para veículos leves</span>
+          </div>
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Orientação técnica sobre o lubrificante ideal</span>
+          </div>
+          <div class="plano-item">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Atendimento rápido, sem burocracia</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-amarelo" style="width:100%;justify-content:center">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+          Agendar troca de óleo
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════ DIFERENCIAIS ══════ -->
+  <section id="diferenciais" aria-labelledby="dif-titulo">
+    <div class="container">
+      <span class="section-tag">Por que nos escolher</span>
+      <h2 class="section-title" id="dif-titulo">Nossos diferenciais</h2>
+      <p class="section-desc">Compromisso com prazo, custo e satisfação em cada atendimento.</p>
+      <div class="dif-grid">
+        <div class="dif-card fade-up">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+          <h3>Qualidade garantida</h3>
+          <p>Peças e serviços com procedência e padrão técnico, evitando retrabalho e paradas repetidas.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.08s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Foco em prazo</h3>
+          <p>Atendimento ágil para que sua máquina volte a operar o quanto antes.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.16s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>Custo justo</h3>
+          <p>Preço competitivo, sem abrir mão da qualidade — economia real para sua operação.</p>
+        </div>
+        <div class="dif-card fade-up" style="transition-delay:0.24s">
+          <div class="dif-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></div>
+          <h3>Satisfação do cliente</h3>
+          <p>Referência regional em atendimento próximo e comprometido com o resultado do cliente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ DIVISOR ══════ -->
+  <div class="divisor-img" style="background-image:url('images/hero-industria.jpg')" role="presentation">
+    <div class="divisor-conteudo">
+      <p>Atendimento rápido, direto pelo WhatsApp</p>
+      <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-amarelo">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+        Falar agora
+      </a>
+    </div>
+  </div>
+
+  <!-- ══════ CONTATO ══════ -->
+  <section id="contato" aria-labelledby="contato-titulo">
+    <div class="container">
+      <span class="section-tag">Fale conosco</span>
+      <h2 class="section-title" id="contato-titulo">Entre em contato</h2>
+      <p class="section-desc">Solicite seu orçamento ou agende sua manutenção. Nossa equipe está pronta para atender.</p>
+
+      <div class="contato-grid">
+
+        <div class="contato-info fade-left">
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="contato-item-txt">
+              <label>Endereço</label>
+              <span>Rodovia BR-358, nº 775<br>Bairro São João — Nova Olímpia/MT<br>CEP: 78370-000</span>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+            </div>
+            <div class="contato-item-txt">
+              <label>WhatsApp / Telefone</label>
+              <a href="https://wa.me/5565999219937">(65) 99921-9937</a><br>
+              <a href="tel:+5565999219930">(65) 99921-9930</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></div>
+            <div class="contato-item-txt">
+              <label>E-mail</label>
+              <a href="mailto:mechidrav@gmail.com">mechidrav@gmail.com</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <div class="contato-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="contato-item-txt">
+              <label>Horário de funcionamento</label>
+              <span>Segunda a sexta: 7h às 11h e 13h às 17h</span>
+            </div>
+          </div>
+          <div class="contato-btn-wrap">
+            <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-azul">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+              Chamar no WhatsApp agora
+            </a>
+          </div>
+
+          <div class="mapa-wrap">
+            <iframe src="https://www.google.com/maps?q=BR-358,%20775,%20Bairro%20S%C3%A3o%20Jo%C3%A3o,%20Nova%20Ol%C3%ADmpia%20-%20MT,%2078370-000&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização da Mec-Hidrav Soluções"></iframe>
+          </div>
+        </div>
+
+        <div class="contato-box fade-right">
+          <h3>Solicite seu orçamento</h3>
+          <p>Atendemos via WhatsApp com agilidade. Descreva sua necessidade — peça, mangueira ou serviço — e nossa equipe encontra a melhor solução para você.</p>
+          <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer" class="btn btn-amarelo" style="width:100%;justify-content:center;min-height:52px;font-size:0.95rem">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+            Falar no WhatsApp
+          </a>
+          <div class="contato-box-footer">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Respondemos com agilidade durante o horário comercial.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <img src="images/logo-white.png" alt="Mec-Hidrav Soluções">
+          <p>Mecânica hidráulica, solda, torno e manutenção de máquinas agrícolas e rodoviárias. <strong>Prazo, custo e satisfação do cliente.</strong></p>
+          <p style="margin-top:10px">Nova Olímpia — MT</p>
+          <p style="margin-top:10px;font-size:0.75rem;color:rgba(255,255,255,0.35)">Mec-Hidrav Mecânica Hidráulica Ltda ME<br>CNPJ 16.846.261/0001-67</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#plano">Plano</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/5565999219937" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+                (65) 99921-9937
+              </a>
+            </li>
+            <li>
+              <a href="mailto:mechidrav@gmail.com">
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+                mechidrav@gmail.com
+              </a>
+            </li>
+            <li>
+              <span>
+                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Nova Olímpia — MT
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 <span>Mec-Hidrav Soluções</span>. Todos os direitos reservados.</p>
+        <p>Manutenção hidráulica com <span>compromisso</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════ BANNER LGPD ══════ -->
+  <div id="lgpd-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies e privacidade">
+    <div class="container lgpd-inner">
+      <svg class="lgpd-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="lgpd-text">
+        <p>
+          Utilizamos cookies para melhorar sua experiência de navegação, em conformidade com a
+          <strong style="color:rgba(255,255,255,0.9)">LGPD (Lei nº 13.709/2018)</strong>.
+          Ao continuar navegando, você concorda com nossa
+          <a href="#" onclick="return false;">Política de Privacidade</a>.
+        </p>
+      </div>
+      <div class="lgpd-btns">
+        <button class="lgpd-aceitar" id="lgpdAceitar">Aceitar cookies</button>
+        <button class="lgpd-recusar" id="lgpdRecusar">Recusar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <!-- WhatsApp flutuante -->
+  <a href="https://wa.me/5565999219937"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="Fale conosco pelo WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.166 6.658 6.602 2.224 12.05 2.224c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994C21.928 17.566 17.494 22 12.05 22"/></svg>
+  </a>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script>
+    /* ── Header + barra de progresso ── */
+    const header      = document.getElementById('header');
+    const progressBar = document.getElementById('scrollProgress');
+    const scrollBtn   = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total    = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = (total > 0 ? (scrolled / total * 100) : 0) + '%';
+      header.classList.toggle('scrolled', scrolled > 60);
+      scrollBtn.classList.toggle('visible', scrolled > 400);
+    }, { passive: true });
+
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Hamburger ── */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu      = document.getElementById('navMenu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', open);
+      hamburgerBtn.setAttribute('aria-expanded', open);
+      navMenu.setAttribute('aria-hidden', !open);
+    });
+
+    navMenu.querySelectorAll('.nav-mob-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        navMenu.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    /* ── Fade in ao scroll ── */
+    const fadeEls = document.querySelectorAll('.fade-up, .fade-left, .fade-right');
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => fadeObs.observe(el));
+
+    /* ── Contadores animados ── */
+    (function() {
+      const counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target, target = +el.dataset.target, suffix = el.dataset.suffix || '';
+          const steps = 1200 / 16; let cur = 0;
+          const tick = setInterval(() => {
+            cur += target / steps;
+            if (cur >= target) { cur = target; clearInterval(tick); }
+            el.textContent = Math.floor(cur) + suffix;
+          }, 16);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => obs.observe(c));
+    })();
+
+    /* ── Tilt 3D nos cards (só em dispositivos com mouse) ── */
+    (function() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      const tiltEls = document.querySelectorAll('.produto-card, .servico-card, .dif-card, .plano-card, .contato-box');
+      tiltEls.forEach(el => {
+        el.addEventListener('mouseenter', () => { el.style.transition = 'transform 0.1s ease'; });
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 9;
+          const ry = (px - 0.5) * 9;
+          el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transition = 'transform 0.5s cubic-bezier(0.22,1,0.36,1)';
+          el.style.transform = '';
+        });
+      });
+    })();
+
+    /* ── Ripple nos botões ── */
+    (function() {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const r = btn.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          const size = Math.max(r.width, r.height);
+          ripple.className = 'btn-ripple';
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - r.left - size / 2) + 'px';
+          ripple.style.top  = (e.clientY - r.top  - size / 2) + 'px';
+          btn.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove());
+        });
+      });
+    })();
+
+    /* ── Scrollspy ── */
+    (function() {
+      const navLinks  = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+      if (!navLinks.length) return;
+      const sectionIds = Array.from(navLinks).map(a => a.getAttribute('href')).filter(h => h && h.startsWith('#')).map(h => h.slice(1));
+      const sections   = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+      function setActive() {
+        const scrollY = window.scrollY, winH = window.innerHeight;
+        let cur = sectionIds[0];
+        sections.forEach(s => { if (scrollY >= s.offsetTop - Math.round(winH * 0.38)) cur = s.id; });
+        navLinks.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', setActive, { passive: true });
+      setActive();
+    })();
+
+    /* ── Banner LGPD ── */
+    (function() {
+      const banner = document.getElementById('lgpd-banner');
+      const btnA   = document.getElementById('lgpdAceitar');
+      const btnR   = document.getElementById('lgpdRecusar');
+      if (!banner) return;
+      const KEY = 'mechidrav_lgpd';
+      function hide() { banner.classList.remove('show'); setTimeout(() => banner.remove(), 500); }
+      if (!localStorage.getItem(KEY)) setTimeout(() => banner.classList.add('show'), 1200);
+      btnA.addEventListener('click', () => { localStorage.setItem(KEY, 'aceito');   hide(); });
+      btnR.addEventListener('click', () => { localStorage.setItem(KEY, 'recusado'); hide(); });
+    })();
+  </script>
+
+</body>
+</html>
